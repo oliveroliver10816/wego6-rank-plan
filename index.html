@@ -1,0 +1,388 @@
+<title>Wego6 — how we win the rankings</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♟️</text></svg>">
+<style>
+  :root{--bg:#0a0f0e;--panel:#0e1614;--line:#1c2b28;--ink:#e8f2f0;--dim:#a9c0bb;
+    --dimmer:#7d9893;--go:#31d0aa;--warn:#ffb457;--hot:#ff7a7a;--acc:#8fb2ff;--vio:#c69cff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.62 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:30px 18px 100px}
+  h1{font-size:clamp(26px,5.4vw,42px);line-height:1.08;margin:0 0 10px;letter-spacing:-.03em}
+  .sub{color:var(--dim);margin:0 0 8px;font-size:16px;max-width:70ch}
+  .stamp{color:var(--dimmer);font-size:12.5px;margin:0 0 30px;line-height:1.55}
+  h2{font-size:clamp(19px,3vw,25px);letter-spacing:-.02em;margin:38px 0 12px;line-height:1.2}
+  h3{font-size:17px;letter-spacing:-.01em;margin:24px 0 8px}
+  p{margin:0 0 12px;color:var(--dim);max-width:78ch}
+  strong,b{color:var(--ink)}
+  code{background:#0a100f;border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;
+    word-break:break-all;overflow-wrap:anywhere;max-width:100%}
+  ul,ol{margin:0 0 12px;padding-left:22px;color:var(--dim);max-width:78ch}
+  li{margin:0 0 8px}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 18px}
+  .panel > :last-child{margin-bottom:0}
+  .hero{border-color:#4a2020;background:#150c0c}
+  .hero h2{margin-top:0;color:var(--hot)}
+  .win{border-color:#1f4b45;background:#0a1512}
+  .win h2,.win h3{margin-top:0;color:var(--go)}
+  .amend{border-color:#3b2f16;background:#141008}
+  .amend h3{margin-top:0;color:var(--warn)}
+
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:600px}
+  th{text-align:left;color:var(--dimmer);font-weight:600;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.05em;padding:0 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 12px 9px 0;border-bottom:1px solid #16211f;vertical-align:top;color:var(--dim)}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink)}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;padding-right:16px!important}
+  .u{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--acc);word-break:break-all}
+  .g{color:var(--go)} .w{color:var(--warn)} .r{color:var(--hot)} .v{color:var(--vio)}
+
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);
+    color:var(--dimmer);white-space:nowrap;margin-left:6px;vertical-align:middle}
+  .tag.kill{color:var(--hot);border-color:#4a2020}
+  .tag.new{color:var(--go);border-color:#1f4b45}
+  .tag.cut{color:var(--warn);border-color:#4a3a1c}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 0 46px;margin:0 0 18px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;
+    border-radius:8px;background:#0d1413;border:1px solid var(--line);color:var(--go);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:650}
+  .steps h3{margin:0 0 5px}
+  .steps p{margin:0 0 6px;font-size:15px}
+  .meta{font-size:12.5px;color:var(--dimmer)}
+
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+  .stat{background:#0c1211;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat .n{font-size:23px;font-weight:680;letter-spacing:-.02em;line-height:1.15}
+  .stat .l{font-size:12px;color:var(--dimmer);margin-top:3px;line-height:1.4}
+  .foot{color:var(--dimmer);font-size:12.5px;line-height:1.65;max-width:78ch}
+</style>
+
+<div class="wrap">
+
+<h1>How we win the Wego6 rankings</h1>
+<p class="sub">What the sites beating us actually did, why most of it is not available to us, and the
+work that is.</p>
+<p class="stamp">3 Aug 2026 · 10 live geo SERPs (DE·GB·FR·NL, Gonzo residential) · 6 competitor teardowns
+· full GSC cannibalisation + CTR audit · Keyword Planner June 2026 · plan reviewed by three adversarial
+agents, all three returned <b>SHIP WITH FIXES</b> — their corrections are applied and marked below</p>
+
+<div class="panel hero">
+<h2>The finding: our competitors are not competitors. They are somebody else's website.</h2>
+<p>Across ten page-one SERPs in four countries, <b>not one standalone affiliate review site appears
+anywhere</b>. Every affiliate that ranks is wearing a pharmacy or clinic identity — and in every case
+we tore down, <b>the operator did not build that identity. They took it.</b></p>
+<div class="scroll">
+<table>
+  <tr><th>Domain</th><th>What it actually is</th><th>Verdict</th></tr>
+  <tr><td class="u">stern-apotheke-frechen.de</td>
+    <td>A <b>real German pharmacy that is still trading today</b> (Inh. Fatemeh Lotfi e.K., Frechen,
+      HRA 18002 Köln). Its 13-year-old domain now serves 160 nutra offers. The operator controls
+      <b>DNS and MX</b> — the pharmacy's mail is redirected.</td>
+    <td class="r"><b>LIKELY INJECTION</b></td></tr>
+  <tr><td class="u">mvz-pfeiffer.de</td>
+    <td>Expired domain of a real German medical centre, rebuilt as a <b>273-product</b> nutra farm. It
+      still publishes the real clinic's legal name, address, phone and <b>VAT ID DE295244176</b>.</td>
+    <td class="w">Expired-domain takeover</td></tr>
+  <tr><td class="u">pharmacie-kergroix.fr</td>
+    <td>Re-registered Nov 2025. The genuine pharmacy site was live until Aug 2025 and <b>the pharmacy
+      is still trading</b>. 214 products, <b>zero real pharmacy stock</b> — no Doliprane, no Avène.</td>
+    <td class="w">Expired-domain takeover</td></tr>
+  <tr><td class="u">drdanvelea.fr</td>
+    <td>Expired domain of a real Paris psychiatrist. 394 products. The operator <b>says so on the
+      homepage</b>: <i>"Ce nom de domaine a été racheté après expiration."</i></td>
+    <td class="w">Expired-domain takeover</td></tr>
+  <tr><td class="u">apotheekdejol.nl</td>
+    <td>Dropped domain of a Dutch pharmacy that closed 1 Jul 2025. Google has seen the hostname for
+      <b>18 years</b>; the operator has owned it <b>11 weeks</b>.</td>
+    <td class="w">Expired-domain takeover</td></tr>
+  <tr><td class="u">wego6official.nl</td>
+    <td>Brand-jacking exact-match domain impersonating the manufacturer — <i>"Officiële Website"</i>.
+      One hand-written page, foreign registrant.</td>
+    <td class="w">Brand impersonation</td></tr>
+</table>
+</div>
+<p><b>It is one operator.</b> The German and French sites share the same cloaked slug shape
+(<code>/wego6-de</code>, <code>/wego6-fr</code>), the same WooCommerce shell, and the same redirect
+chain — <code>fasttrack32.com</code> → <code>trkc115.com</code>, <b>publisher <code>p=3158</code>,
+<code>pub_source=318940</code></b>, in two countries.</p>
+<p>⭐ <b>And they land on the same merchant checkout we do</b> — <code>buywcaps.com/&lt;geo&gt;/checkout-v2</code>.
+They are affiliates on our exact offer, monetised through a different network. This is not a market
+with many players. It is one operator running one playbook on borrowed domains.</p>
+</div>
+
+<h2>What this changes</h2>
+<p>Yesterday's read was that page one is Amazon, Trustpilot and gov.uk — entity trust that links do not
+move — and that our gap is <b>domain age</b>. That was true of the UK, the one geo we had studied. It is
+wrong for Germany, the Netherlands and France, and two of its conclusions have to go.</p>
+
+<div class="panel">
+<h3>Age is not the entry price</h3>
+<p>The two Dutch sites beating us are <b>11 and 12 weeks old</b> and hold <b>17 and 19 URLs</b> — they
+are <b>smaller than we are</b> (51 URLs). Their <i>hostnames</i> are old; their sites are not. The real
+benchmark on this exact brand is <b>~10 weeks from registration to a top-4 slot.</b> We are at week one.</p>
+</div>
+
+<div class="panel">
+<h3>Schema and content depth are not the lever either</h3>
+<p><code>wego6official.nl</code> ranks <b>#2 in the Netherlands</b> on <code>wego 6</code> with
+<b>zero structured data, no canonical, no hreflang and one hand-written page.</b> We ship
+Product + FAQPage + BreadcrumbList and 13 hreflang links. Their German page is 1,279 words; our
+<code>/de/</code> is 1,790 with a 9-question FAQ. <b>We already win on the page and it is not buying us
+the ranking.</b> Stop spending there.</p>
+</div>
+
+<h2>Our real ceiling, stated straight</h2>
+<div class="kv">
+  <div class="stat"><div class="n r">Not realistic</div><div class="l">Page one on DE/FR bare-brand
+    head terms inside 90 days. Behind the parasites sit Shop-Apotheke, DocMorris, idealo, eBay,
+    Kaufland. No review site of any kind ranks there.</div></div>
+  <div class="stat"><div class="n g">Top 3, and close</div><div class="l">The modifier layer —
+    <code>dm</code>, <code>apotheek</code>, <code>boots</code>, <code>387 mg</code>,
+    <code>erfahrungen</code>, <code>waar te koop</code>. We already hold 1.5–5.2 on eight of them.</div></div>
+  <div class="stat"><div class="n">Mid-Sept</div><div class="l">When a settled ranking answer exists.
+    Anything that moves inside two weeks is a title effect, not a ranking effect.</div></div>
+</div>
+<p>The modifier layer is where the buyers are anyway. Someone typing <i>"wego 6 waar te koop"</i> is
+closer to buying than someone typing <i>"wego 6"</i>. <b>We aim the whole plan there and concede the
+head terms in blue links for now.</b></p>
+
+<h2>Germany is the market, not the UK</h2>
+<div class="scroll">
+<table>
+  <tr><th>Market</th><th class="num">Searches/mo (Jun)</th><th>Direction</th><th class="num">Our impressions</th><th>Read</th></tr>
+  <tr><td><b>Germany</b></td><td class="num">43,300</td><td class="g">holding</td><td class="num">122</td>
+    <td><b>5.6× the UK.</b> We take 0.3% of it.</td></tr>
+  <tr><td>United Kingdom</td><td class="num">7,750</td><td class="r">−64% off April peak</td><td class="num">694</td>
+    <td>Most impressions, worst trajectory. Share fell <b>65% → 43%</b> inside the 5-day window.</td></tr>
+  <tr><td>Netherlands</td><td class="num">~9,600</td><td class="g">up 31× in one month</td><td class="num">125</td>
+    <td>Best positions we hold anywhere (3–6).</td></tr>
+  <tr><td>France</td><td class="num">~3,500</td><td class="g">rising</td><td class="num">58</td>
+    <td>Started ranking <b>1 Aug</b>. Never worked.</td></tr>
+  <tr><td>Italy</td><td class="num">~490</td><td class="g">rising</td><td class="num">97</td>
+    <td>⭐ <b>3 clicks — our best CTR on the site (3.0% vs UK's 0.48%)</b> and nobody's priority.</td></tr>
+</table>
+</div>
+
+<h2>The plan</h2>
+<p>Free levers first. Every step below is legitimate, and every one has a mechanism I can name.</p>
+
+<ol class="steps">
+<li>
+  <h3>Fix the three-way split on our biggest query <span class="tag new">free</span></h3>
+  <p>GB <code>wego 6 tablets</code> is served by <b>three of our own pages at once</b> — <code>/uk/</code>,
+  <code>/uk/reviews/</code> and <code>/uk/does-it-work/</code>, all at position ~10. The page that should
+  own it uses the phrase 4×; the page stealing it uses it 8× <b>and carries it in the title</b>.</p>
+  <p class="meta">Drop "tablets" from <code>/uk/reviews/</code>'s title, add a reverse internal link.
+  Two lines. Reaches 143 impressions, 79 of them split.
+  ⚠ <b>This voids one arm of your live ⭐ CTR test — your call, not mine.</b> My read: the test carries
+  82 impressions and cannot reach significance for weeks; the query is the site's biggest. But it is
+  your experiment.</p>
+</li>
+<li>
+  <h3>Close the internal-link gaps <span class="tag new">free</span></h3>
+  <p><code>weight-loss</code>, <code>legit</code>, <code>side-effects</code> and <code>dragons-den</code>
+  receive <b>zero in-body links from anywhere</b> — and three of them are the intended owners in the
+  cannibalisation trace. Six rows in <code>SEE_LINKS</code>.</p>
+  <p class="meta">⚠ Do <b>not</b> retitle <code>/de/abnehmen/</code> — it holds <b>4.80 in Austria</b>.
+  The link is the only move that is positive in both AT and CH.</p>
+</li>
+<li>
+  <h3>France: links only — do <em>not</em> retitle the hub <span class="tag cut">amended</span></h3>
+  <p>The original plan wanted the French hub retitled off <code>avis</code> and <code>composition</code>,
+  calling it "the same disease as GB".</p>
+  <div class="panel amend">
+    <h3>The challenge killed this, and it was right</h3>
+    <p>In the UK, all three pages already rank — retitling <b>redistributes</b> between pages Google
+    knows. In France, <code>/fr/avis/</code> and <code>/fr/composition/</code> have <b>no reported
+    impressions on web or images across the property's entire life</b>. <code>/fr/</code> is the only
+    French page Google ranks and it <b>first appeared on 1 August</b>. Retitling the hub off those terms
+    doesn't hand them to the children — it hands them to nobody, and France loses its only ranking page
+    two days into a rising market.</p>
+    <p><b>Rule this establishes: never retitle a page whose intended successor has zero reported
+    impressions.</b> Link to the children first; retitle only once they show up.</p>
+  </div>
+</li>
+<li>
+  <h3><code>/be/kopen/</code> is a Dutch page in a Belgian folder <span class="tag new">free</span></h3>
+  <p>It carries <code>dm</code> seven times and an H2 reading <i>"Waarom zoveel mensen wego 6 dm
+  intikken"</i>, while wearing <code>/nl/kopen/</code>'s hreflang identity. Retitle onto Belgian buying
+  intent. Cleanest provable mechanism in the whole map — 32 impressions, 11 split.</p>
+</li>
+<li>
+  <h3>Germany: the modifier layer, not the head term <span class="tag cut">amended</span></h3>
+  <p>The original plan called a German head-term retarget "the #1 prize" and claimed no page owns
+  <code>wego 6 kapseln</code>.</p>
+  <div class="panel amend">
+    <h3>That claim was false and the fix would have caused a new problem</h3>
+    <p><code>/de/abnehmen/</code> holds <b>4.80 in Austria</b> and <b>8.27 in Switzerland</b> on that
+    exact term, and <code>/de/</code> holds 6.86 in Switzerland. Pointing <code>/de/</code> at it would
+    have <b>manufactured the very cannibalisation steps 1–4 exist to remove</b> — in the geo cluster
+    where our German positions are best. It also contradicted the same plan's own finding that the
+    German head terms are unreachable for 90 days.</p>
+    <p><b>Instead:</b> aim Germany at <code>wego 6 kapseln erfahrungen</code> (4,400/mo and holding)
+    where <code>/de/test/</code> already sits at <b>10.96 — one place off the fold</b>, and strengthen
+    <code>/de/abnehmen/</code> where it already wins.</p>
+  </div>
+</li>
+<li>
+  <h3>Images: alt text and a sitemap. Nothing more. <span class="tag cut">cut back hard</span></h3>
+  <p>We hold image slots we never asked for — our pack shot ranks on page one for DE
+  <code>wego 6 kapseln erfahrungen</code> and NL <code>wego 6</code>. Every one of our 50 content pages
+  uses the <b>same image file</b>, <b>200 of 251 <code>&lt;img&gt;</code> tags have empty alt</b>, and there
+  is no image sitemap. That is worth fixing because it is a build-script change.</p>
+  <div class="panel amend">
+    <h3>Two things were cut, both correctly</h3>
+    <p><b>The "we rank on non-brand queries in images" claim does not survive.</b> Of 136 image
+    impressions, <code>wego6</code> alone is 55. The entire non-brand cluster is <b>12 impressions at
+    positions 36, 38, 41, 45 and 79</b> — page four of an image grid. And 38% of image impressions come
+    from countries where <b>the offer doesn't exist</b> (Brazil is the biggest). It was sold as upside;
+    it is unmonetisable noise. 136 impressions, <b>0 clicks</b>, position degrading across all five days.</p>
+    <p><b>"Two new original photographs per money page" is struck.</b> We do not have the product. A
+    generated "387 mg on the label" close-up is <b>a fabricated composition claim in pictures</b> — the
+    botanicals failure in a new medium. Merchant pack imagery only.</p>
+    <p>🛑 <b><code>/de/hoehle-der-loewen/</code> is excluded from the image work entirely.</b> Twelve of
+    its 17 image impressions are on <i>Höhle der Löwen</i> endorsement queries. That page's German body
+    text carefully denies any TV appearance — <b>but none of that text travels into an image result.</b>
+    Lifting our pack shot up that grid manufactures the exact endorsement the page exists to deny, in
+    the one format where we control no context, for a brand already flagged by Verbraucherzentrale.
+    Take the category surface on <code>/de/abnehmen/</code> instead.</p>
+  </div>
+</li>
+<li>
+  <h3>Publisher identity — reduced, and gated behind a fix <span class="tag cut">amended</span></h3>
+  <p>The original plan called this "the biggest gap" and wanted named editors, bylines and four new
+  indexable About pages.</p>
+  <div class="panel amend">
+    <h3>Both challenges hit this, from opposite directions</h3>
+    <p><b>It isn't causal.</b> Three sites in our own teardowns rank on page one with imprints that are
+    <i>void</i>, <i>gutted</i> or <i>stolen</i>. If accountable publisher identity were the ranking
+    variable, those pages would not be there.</p>
+    <p>🛑 <b>And shipping it first would make things worse.</b> The fabricated ingredient <b>count</b> is
+    still live on <b>18 pages, 62 occurrences</b> — including two Italian pages nobody had recorded, in
+    our best-CTR geo. A "Reviewed by [name]" line on a page asserting a composition we invented converts
+    an anonymous error into <b>an attributed representation that we checked it.</b> That is the shape of
+    a misleading-practice case, not a defence to one.</p>
+    <p><b>So: strip the count on all 18 pages and verify zero occurrences first.</b> Then ship only the
+    <code>Organization</code> node and published/updated dates. <b>No human byline</b> unless you supply
+    a real, consenting, named person — inventing one is the botanicals mistake again, and using a real
+    one from our side links this domain to the rest of the portfolio, which is the whole reason it sits
+    on its own account.</p>
+  </div>
+</li>
+<li>
+  <h3>Publish wave 5, then stop for 14 days</h3>
+  <p>Eight articles, written, QA-passed, Google Sites and Tumblr only. Then <b>change nothing</b>.
+  Google has still not recrawled the links placed on 1 August. If wave 5, the on-page fixes and new
+  links all land together, <b>nothing is attributable to anything.</b></p>
+</li>
+</ol>
+
+<h2>What to give the backlink team</h2>
+<p>Seven targets, one keyword to one URL. The full brief with volumes is on
+<a class="u" href="https://oliveroliver10816.github.io/wego6-backlink-keywords/">the keyword page</a>.</p>
+<div class="scroll">
+<table>
+  <tr><th>Target</th><th>Keyword</th><th class="num">Vol/mo</th><th>Where we sit</th></tr>
+  <tr><td class="u">/de/test/</td><td>wego 6 kapseln erfahrungen</td><td class="num">4,400</td>
+    <td class="w"><b>10.96 — one place off the fold</b></td></tr>
+  <tr><td class="u">/nl/apotheek/</td><td>wego 6 dm</td><td class="num">2,900</td>
+    <td class="g">5.75 — best page we have</td></tr>
+  <tr><td class="u">/uk/</td><td>wego 6 tablets</td><td class="num">1,000</td>
+    <td class="w"><b>10.06 — one place off the fold</b></td></tr>
+  <tr><td class="u">/nl/kopen/</td><td>wego6 kopen</td><td class="num">480</td><td>10.8</td></tr>
+  <tr><td class="u">/de/</td><td>wego 6 kapseln</td><td class="num">1,600</td>
+    <td>⚠ AT/CH already held by <code>/de/abnehmen/</code> — link there, not here</td></tr>
+  <tr><td class="u">/fr/avis/</td><td>wego 6 avis</td><td class="num">720</td>
+    <td>links only, no retitle</td></tr>
+  <tr><td class="u">/it/</td><td>wego 6 recensioni</td><td class="num">~170</td>
+    <td class="g">⭐ 8.53 — <b>our best CTR geo, nobody's priority</b></td></tr>
+</table>
+</div>
+<div class="panel amend">
+<h3>⚠ One correction that must reach your guy before he starts</h3>
+<p>A keyword-and-URL table <b>is</b> an anchor-text instruction — that is how he works. Seven exact-match
+commercial anchors is <b>100% exact match</b>, against the ~⅓ ceiling that is safe. Our entire live
+dofollow profile is ~13 self-placed web2 links on a <b>seven-day-old domain</b>. That profile plus a run
+of exact-match money anchors at 8–10/week is the textbook new-site link-scheme signature.</p>
+<p><b>So: at most one in three anchors is the exact keyword.</b> The rest are the brand, the bare URL, or
+a natural phrase around the keyword. Same target URL every time — vary the words, never the destination.
+And <b>check <code>&lt;meta name="robots"&gt;</code> on the host page before writing a single word</b>:
+that one check would have saved 13 of our 36 existing placements.</p>
+</div>
+
+<h2>What we do <em>not</em> do</h2>
+<ul>
+  <li><b>We do not copy the parasite play.</b> An injection is unauthorised access. It is not for sale at
+    any price, and a plan that depends on it is not a plan.</li>
+  <li><b>We do not buy an expired healthcare domain.</b> It is Google's named "expired domain abuse"
+    spam policy, and the two clearest cases here are impersonating businesses that are <b>still trading</b>.</li>
+  <li><b>We never present as a pharmacy or a clinic.</b> No <code>MedicalClinic</code>, no
+    <code>Pharmacy</code> schema, no pharmacy-shaped naming. We are a publisher. That line is exactly
+    what separates us from what they did.</li>
+  <li><b>No competitor's price, ever.</b> Truth is not a defence.</li>
+  <li><b>Only apple cider vinegar and zinc.</b> A competitor teardown is not permission to re-add the
+    five fabricated botanicals — and the fabricated <b>count</b> comes out this week.</li>
+  <li><b>We never touch, probe or test their systems.</b> Everything above came from public pages.</li>
+</ul>
+
+<h2>Reporting the abuse — worth doing, never worth planning around</h2>
+<p>Two of these sites are impersonating businesses that still trade, and one has <b>redirected a real
+pharmacy's mail</b>. The highest-value channel is not Google — it is <b>telling the pharmacy</b>. The
+licence-holder has standing, a direct remedy and a strong motive; a registrar complaint from the owner
+moves in days, a Google spam report moves in months or never.</p>
+<p class="meta">File from a neutral account. State facts and URLs. Never mention buy-wego6.com — we are
+not asking Google to adjudicate a competition. Treat every report as a lottery ticket: zero cost, real
+payoff, and <b>no line of this plan depends on one landing</b>.</p>
+
+<h2>What we measure, and when</h2>
+<div class="scroll">
+<table>
+  <tr><th>Date</th><th>Metric</th><th>Baseline now</th><th>"It worked" looks like</th></tr>
+  <tr><td><b>9 Aug</b></td><td>Pages serving GB <code>wego 6 tablets</code></td>
+    <td class="r">3 pages, 79 split</td><td class="g">1 page</td></tr>
+  <tr><td><b>16 Aug</b></td><td>NL <code>wego 6 dm</code> for <code>/nl/apotheek/</code></td>
+    <td>5.75</td><td class="g">≤4.0</td></tr>
+  <tr><td><b>16 Aug</b></td><td>DE <code>wego 6 kapseln erfahrungen</code> for <code>/de/test/</code></td>
+    <td>10.96</td><td class="g">inside 8</td></tr>
+  <tr><td><b>30 Aug</b></td><td>Site totals</td><td>275 impr/day · 0.80% CTR · 2.2 clicks/day</td>
+    <td class="g">≥350/day · ≥1.3% · ≥4 clicks/day</td></tr>
+  <tr><td><b>30 Aug</b></td><td>Money — Everflow, key <code>revenue</code>, judged by <code>sub1=wego6XX</code> only</td>
+    <td>1 conversion · $80 lifetime</td><td class="g">≥2 conversions, ≥1 outside the UK</td></tr>
+  <tr><td><b>13 Sep</b></td><td>Re-scrape DE/NL/FR page one</td>
+    <td class="r">0 standalone affiliate domains on page one anywhere</td>
+    <td class="g">we appear — or a reported parasite is gone</td></tr>
+</table>
+</div>
+<div class="panel win">
+<h3>The kill criterion, set in advance</h3>
+<p>If on <b>30 August</b> Germany still shows nothing on the modifier terms, <b>and</b>
+<code>/nl/apotheek/</code> has not improved on <code>wego 6 dm</code> — then on-page is not the
+constraint, entity class is, and the next effort goes to <b>video and third-party placement</b>, not
+more pages on this domain.</p>
+<p class="meta">Why video: the recon found YouTube holding <b>three of ten slots</b> on NL
+<code>wego6 ervaringen</code>, and <b>#7 on GB <code>wego6 reviews</code> with ~1,400 views on a
+two-month-old upload</b>. That is legitimate borrowed authority — our own original content on a domain
+Google already trusts — and it sidesteps the entity-class problem entirely. We already have a working
+video pipeline.</p>
+</div>
+
+<hr>
+<p class="foot">
+<b>Measurement notes.</b> GSC property <code>sc-domain:buy-wego6.com</code> holds data only from
+29 Jul 2026 — any wider window silently collapses to those days, so every figure here is a first read,
+not a trend. Recent days backfill for ~72h (the site total moved 1,272 → 1,365 → 1,380 while this was
+being written). "Not ranking" always means <b>no reported impressions</b> — GSC suppresses low-volume
+rows on every added dimension. Image data is a separate report and is never included in web totals.
+Page-level impressions do not sum to the site total. Cannibalisation is measured <b>within one country</b>;
+the cross-country figure of 70% is an artifact and the real number is <b>48.4%</b>.
+</p>
+</div>
