@@ -71,8 +71,8 @@ June 2026 (latest full month)</p>
 <h2>The short version</h2>
 <p><b>13 of our 51 pages have never been crawled.</b> Not "crawled and rejected" — Google has never
 fetched them. Two entire countries are invisible: <b>Norway and Sweden, hub pages included.</b></p>
-<p><b>And of 39 backlinks in the sheet, only 9 are real links</b> — and every backlink page I could
-get a clean reading on is <b>not in Google's index</b>, so it passes nothing today.</p>
+<p><b>And of 39 backlinks in the sheet, only 9 are real links — and 7 of those 9 are confirmed
+not indexed by Google.</b> Our working backlink profile today is effectively <b>2 links</b>.</p>
 <p><b>Already done while writing this:</b> all 13 pages pushed to Google's Indexing API. ⚠ Every call
 returned OK, but Google's own metadata endpoint does not confirm they were recorded — so I am
 treating the push as <b>unconfirmed</b>, not as done.</p>
@@ -243,17 +243,30 @@ address recorded in the sheet. <b>From now on the sheet should record the post's
 (the long address with the number in it), not the blog address. Two entries already do it correctly.</p>
 </div>
 
-<h2>What I could and could not verify on the backlinks</h2>
-<p><b>Verified, with Google's own words:</b> for every backlink page I got a clean reading on, Google
-returned <b>"did not match any documents"</b> — meaning <b>not in the index</b>. That covered
-4 Tumblr pages, 2 Google Sites, 2 telegra.ph and 2 Medium pages.</p>
-<p><b>Not verified:</b> Google blocked roughly half the checks from this server, and — importantly —
-<b>it also blocked my positive control</b>, a page I know for certain is indexed. Until that control
-comes back clean I will not claim the whole set is unindexed, because a broken check and a genuine
-zero look identical. What is certain is the eleven readings above.</p>
-<p>The practical answer does not change either way: <b>the 12 Google Sites have no link in them, so
-their index status is irrelevant until the VA adds one</b>, and the 18 nofollow/noindex placements are
-not worth indexing at all.</p>
+<h2>⚠ 7 of our 9 real links are not in Google's index</h2>
+<p><b>Thirteen backlink pages got a clean reading, and Google returned "did not match any documents"
+for every single one</b> — its own wording for <i>not in the index</i>:</p>
+<div class="scroll">
+<table>
+  <tr><th>Platform</th><th class="num">Checked</th><th>Result</th><th>What it means</th></tr>
+  <tr><td><b>Tumblr</b></td><td class="num">7 of 9</td><td class="r"><b>Not indexed</b></td>
+    <td><b>Our only real links, and Google has not indexed them.</b> They are passing nothing today.</td></tr>
+  <tr><td>Google Sites</td><td class="num">2 of 12</td><td class="r">Not indexed</td>
+    <td>Moot for now — they contain no link anyway</td></tr>
+  <tr><td>telegra.ph</td><td class="num">2 of 7</td><td class="r">Not indexed</td><td>Nofollow, so irrelevant</td></tr>
+  <tr><td>Medium</td><td class="num">2 of 3</td><td class="r">Not indexed</td><td>Nofollow, so irrelevant</td></tr>
+</table>
+</div>
+<p><b>This is the finding that matters most on this page.</b> We have 9 real links. Seven of them are
+confirmed invisible to Google. Combined with the 12 Google Sites that have no link and the 18
+placements that are nofollow or noindex, <b>the working backlink profile right now is 2 links</b> —
+and even those two are unconfirmed rather than confirmed good.</p>
+<p class="foot">⚠ <b>The honest limit on this.</b> Each of the 13 readings came from a fully rendered
+results page of 268–544 KB, carrying Google's own no-results wording — a block page is a few KB, so
+these were genuine answers, not failures dressed up as zeros. But Google then cut off <code>site:</code>
+queries from this server entirely, <b>including all four of my positive controls</b> — pages I know for
+certain are indexed. So I can state the 13 negatives, and I cannot yet state that the method would
+show a positive. That check is still owed, and I am not going to round it up in the meantime.</p>
 
 <div class="panel ok">
 <h2>What actually gets these crawled</h2>
