@@ -1,0 +1,296 @@
+<title>WEGO6 — what still needs indexing</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<style>
+  :root{--bg:#0a0f0e;--panel:#0e1614;--line:#1c2b28;--ink:#e8f2f0;--dim:#a9c0bb;
+    --dimmer:#7d9893;--go:#31d0aa;--warn:#ffb457;--hot:#ff7a7a;--acc:#8fb2ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.62 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1020px;margin:0 auto;padding:30px 18px 100px}
+  h1{font-size:clamp(25px,5.2vw,38px);line-height:1.1;margin:0 0 10px;letter-spacing:-.028em}
+  .sub{color:var(--dim);margin:0 0 8px;font-size:16px;max-width:72ch}
+  .stamp{color:var(--dimmer);font-size:12.5px;margin:0 0 28px;line-height:1.55}
+  h2{font-size:clamp(19px,3vw,24px);letter-spacing:-.02em;margin:36px 0 12px;line-height:1.2}
+  h3{font-size:16.5px;margin:22px 0 8px;letter-spacing:-.01em}
+  p{margin:0 0 12px;color:var(--dim);max-width:78ch}
+  strong,b{color:var(--ink)}
+  code{background:#0a100f;border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;word-break:break-all;
+    overflow-wrap:anywhere;max-width:100%}
+  ul,ol{margin:0 0 12px;padding-left:22px;color:var(--dim);max-width:78ch}
+  li{margin:0 0 8px}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 18px}
+  .panel > :last-child{margin-bottom:0}
+  .hero{border-color:#4a3a1c;background:#141008}
+  .hero h2{margin-top:0;color:var(--warn)}
+  .ok{border-color:#1f4b45;background:#0a1512}
+  .ok h2,.ok h3{margin-top:0;color:var(--go)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+  th{text-align:left;color:var(--dimmer);font-weight:600;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.05em;padding:0 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 12px 9px 0;border-bottom:1px solid #16211f;vertical-align:top;color:var(--dim)}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink)}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;padding-right:16px!important}
+  .u{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--acc);word-break:break-all}
+  .g{color:var(--go)}.w{color:var(--warn)}.r{color:var(--hot)}
+  .rank{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+    border-radius:7px;background:#0d1413;border:1px solid var(--line);color:var(--go);
+    font-size:13px;font-weight:650;margin-right:8px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 18px}
+  .stat{background:#0c1211;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .stat .n{font-size:24px;font-weight:680;letter-spacing:-.02em;line-height:1.15}
+  .stat .l{font-size:12px;color:var(--dimmer);margin-top:3px;line-height:1.4}
+  .paste{background:#080d0c;border:1px solid var(--line);border-radius:9px;padding:12px 14px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;
+    white-space:pre-wrap;word-break:break-word;color:#cfe0dd;margin:0 0 10px}
+  button{font:inherit;background:#0d1413;border:1px solid var(--line);color:var(--dim);
+    border-radius:8px;padding:8px 14px;cursor:pointer;font-size:13.5px}
+  button:hover{border-color:var(--go);color:var(--go)}
+  button.copied{border-color:var(--go);color:var(--go)}
+  .foot{color:var(--dimmer);font-size:12.5px;line-height:1.65;max-width:78ch}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);
+    color:var(--dimmer);white-space:nowrap;margin-left:6px}
+  .tag.dead{color:var(--hot);border-color:#4a2020}
+</style>
+
+<div class="wrap">
+
+<h1>What still needs to be indexed</h1>
+<p class="sub">Everything Google has not crawled yet — our own pages and our backlinks — in the order
+it should be fixed.</p>
+<p class="stamp">3 Aug 2026 · our pages = Search Console URL Inspection API, all 51 checked one by one
+· backlinks = live Google <code>site:</code> checks and browser rendering · demand = Keyword Planner,
+June 2026 (latest full month)</p>
+
+<div class="panel hero">
+<h2>The short version</h2>
+<p><b>13 of our 51 pages have never been crawled.</b> Not "crawled and rejected" — Google has never
+fetched them. Two entire countries are invisible: <b>Norway and Sweden, hub pages included.</b></p>
+<p><b>And of 39 backlinks in the sheet, only 9 are real links</b> — and every backlink page I could
+get a clean reading on is <b>not in Google's index</b>, so it passes nothing today.</p>
+<p><b>Already done while writing this:</b> all 13 pages pushed to Google's Indexing API. ⚠ Every call
+returned OK, but Google's own metadata endpoint does not confirm they were recorded — so I am
+treating the push as <b>unconfirmed</b>, not as done.</p>
+</div>
+
+<div class="kv">
+  <div class="stat"><div class="n">38 / 51</div><div class="l">our pages indexed</div></div>
+  <div class="stat"><div class="n r">13</div><div class="l">never crawled — 0 of them have any error</div></div>
+  <div class="stat"><div class="n r">9 / 39</div><div class="l">backlinks that are real links</div></div>
+  <div class="stat"><div class="n r">1 / day</div><div class="l">current crawl rate, down from 13</div></div>
+</div>
+
+<h2>Why these 13 were never crawled — it is not a fault</h2>
+<p>I checked every possible cause and ruled each one out. All 13 return <b>HTTP 200</b>. All 13 are
+<b>in the sitemap</b>, and Google <b>downloaded that sitemap on 2 August</b> with <b>0 errors</b>. None is
+blocked by robots. None is <code>noindex</code>. <b>None is an orphan</b> — every one has internal links,
+and <code>/uk/buy/</code> has <b>10 inbound internal links</b>, exactly as many as <code>/uk/boots/</code>,
+which is indexed and is our best page.</p>
+<p>The actual cause is visible in the crawl dates:</p>
+<div class="scroll">
+<table>
+  <tr><th>Date</th><th class="num">Pages Google crawled</th><th></th></tr>
+  <tr><td>29 Jul</td><td class="num">13</td><td></td></tr>
+  <tr><td>30 Jul</td><td class="num">13</td><td></td></tr>
+  <tr><td>31 Jul</td><td class="num">10</td><td></td></tr>
+  <tr><td>1 Aug</td><td class="num r">1</td><td class="r">crawl rate collapses</td></tr>
+  <tr><td>2 Aug</td><td class="num r">1</td><td class="r">still 1</td></tr>
+</table>
+</div>
+<p><b>Google crawled 36 pages in three days, then dropped to one a day.</b> That is ordinary
+crawl budget on a domain that is one week old. At this rate the remaining 13 take about
+<b>two weeks</b> to get picked up on their own.</p>
+<p class="foot">⚠ One number to ignore: Search Console's sitemap panel reports "indexed: 0". That field
+is stale and wrong — the URL Inspection API, which is authoritative, says 38 are indexed. Do not read
+the sitemap panel.</p>
+
+<h2>Our pages, in the order they should be crawled</h2>
+<p>Ranked by what we lose while they stay invisible: search demand in that country × whether a live
+offer exists there × whether the country's hub page is missing too. <b>Every country below has a live
+Wego6 offer</b>, so all 13 are pages we can earn from.</p>
+
+<div class="panel">
+<h3><span class="rank">1</span>Norway — the whole country is invisible</h3>
+<div class="scroll"><table>
+  <tr><th>URL</th><th>What it is</th><th class="num">NO demand</th><th>Offer</th></tr>
+  <tr><td class="u">buy-wego6.com/no/</td><td><b>the hub — the country's front door</b></td>
+    <td class="num" rowspan="3"><b>1,860</b>/mo<br><span class="g">rising</span></td>
+    <td rowspan="3">live<br>(id 209)</td></tr>
+  <tr><td class="u">buy-wego6.com/no/kapsel/</td><td>cluster page</td></tr>
+  <tr><td class="u">buy-wego6.com/no/trustpilot/</td><td>cluster page</td></tr>
+</table></div>
+<p><b>All three Norwegian pages have never been fetched.</b> Not one Norwegian searcher can find us,
+on 1,860 searches a month, with an offer live. This is the single biggest hole on the site.</p>
+</div>
+
+<div class="panel">
+<h3><span class="rank">2</span>France — the missing piece of a market that just started working</h3>
+<div class="scroll"><table>
+  <tr><th>URL</th><th>What it is</th><th class="num">FR demand</th><th>Offer</th></tr>
+  <tr><td class="u">buy-wego6.com/fr/composition/</td><td>cluster page — the hub is indexed and ranks at 11</td>
+    <td class="num"><b>2,780</b>/mo<br><span class="g">rising</span></td><td>live (205)</td></tr>
+</table></div>
+<p>France has the <b>highest demand of any uncrawled market</b> and only started ranking on 1 August.
+The hub is in; this page is the one that is missing.</p>
+</div>
+
+<div class="panel">
+<h3><span class="rank">3</span>Finland</h3>
+<div class="scroll"><table>
+  <tr><th>URL</th><th>What it is</th><th class="num">FI demand</th><th>Offer</th></tr>
+  <tr><td class="u">buy-wego6.com/fi/kayttoohje/</td><td>cluster page — hub already indexed</td>
+    <td class="num"><b>1,170</b>/mo<br><span class="g">rising</span></td><td>live (204)</td></tr>
+</table></div>
+</div>
+
+<div class="panel">
+<h3><span class="rank">4</span>Italy — small market, but our best one</h3>
+<div class="scroll"><table>
+  <tr><th>URL</th><th>What it is</th><th class="num">IT demand</th><th>Offer</th></tr>
+  <tr><td class="u">buy-wego6.com/it/prezzo/</td><td>cluster page</td>
+    <td class="num" rowspan="2"><b>490</b>/mo</td><td rowspan="2">live (206)</td></tr>
+  <tr><td class="u">buy-wego6.com/it/a-cosa-serve/</td><td>cluster page</td></tr>
+</table></div>
+<p>Low volume, but <b>Italy converts better than anywhere else we have</b> — 3 clicks on 97
+impressions is a <b>3.1% click rate against the UK's 0.48%</b>. Its two cluster pages are missing.</p>
+</div>
+
+<div class="panel">
+<h3><span class="rank">5</span>Sweden — the second invisible country</h3>
+<div class="scroll"><table>
+  <tr><th>URL</th><th>What it is</th><th class="num">SE demand</th><th>Offer</th></tr>
+  <tr><td class="u">buy-wego6.com/se/</td><td><b>the hub</b></td>
+    <td class="num" rowspan="2">110/mo</td><td rowspan="2">live (202)</td></tr>
+  <tr><td class="u">buy-wego6.com/se/omdome/</td><td>cluster page</td></tr>
+</table></div>
+<p>Whole country invisible like Norway, but on a fraction of the demand — so it sits below France,
+Finland and Italy despite being a full blackout.</p>
+</div>
+
+<div class="panel">
+<h3><span class="rank">6</span>Denmark, and our own buy page</h3>
+<div class="scroll"><table>
+  <tr><th>URL</th><th>Why it is last</th></tr>
+  <tr><td class="u">buy-wego6.com/dk/anmeldelser/</td><td rowspan="3">Denmark is <b>160/mo and falling</b>. The hub is already indexed, so the country is not invisible — only its cluster pages are.</td></tr>
+  <tr><td class="u">buy-wego6.com/dk/apotek/</td></tr>
+  <tr><td class="u">buy-wego6.com/dk/piller/</td></tr>
+  <tr><td class="u">buy-wego6.com/uk/buy/</td><td>There is <b>no measurable search demand for "wego 6 buy"</b>, so it will not earn impressions on its own. It is still worth crawling as the natural home for "how much is wego 6".</td></tr>
+</table></div>
+</div>
+
+<div class="panel">
+<p><b>All 13, in priority order — for a crawl request or a link target:</b></p>
+<div class="paste" id="p-urls">https://buy-wego6.com/no/
+https://buy-wego6.com/no/kapsel/
+https://buy-wego6.com/no/trustpilot/
+https://buy-wego6.com/fr/composition/
+https://buy-wego6.com/fi/kayttoohje/
+https://buy-wego6.com/it/prezzo/
+https://buy-wego6.com/it/a-cosa-serve/
+https://buy-wego6.com/se/
+https://buy-wego6.com/se/omdome/
+https://buy-wego6.com/dk/anmeldelser/
+https://buy-wego6.com/dk/apotek/
+https://buy-wego6.com/dk/piller/
+https://buy-wego6.com/uk/buy/</div>
+<button data-copy="p-urls">Copy all 13 URLs</button>
+</div>
+
+<h2>The backlinks — 39 in the sheet, 9 that can do anything</h2>
+<p>A link only passes value if the page it sits on is <b>indexed</b> and the link is <b>dofollow</b>.
+Sorted by that test, the sheet looks very different:</p>
+<div class="scroll">
+<table>
+  <tr><th>Platform</th><th class="num">Count</th><th>Can it ever pass value?</th><th>Worth indexing?</th></tr>
+  <tr><td><b>Tumblr</b></td><td class="num">9</td><td class="g">Yes — indexable and dofollow</td>
+    <td class="g"><b>Yes — the only ones that matter</b></td></tr>
+  <tr><td><b>Google Sites</b></td><td class="num">12</td><td class="w">Indexable, but <b>they contain no link at all</b></td>
+    <td class="w">Only after the VA adds the link</td></tr>
+  <tr><td>telegra.ph <span class="tag dead">nofollow</span></td><td class="num">7</td>
+    <td class="r">No — the link is nofollow</td><td class="r">No. Indexing it changes nothing</td></tr>
+  <tr><td>Medium <span class="tag dead">nofollow</span></td><td class="num">3</td>
+    <td class="r">No — the link is nofollow</td><td class="r">No</td></tr>
+  <tr><td>rentry.co <span class="tag dead">noindex</span></td><td class="num">6</td>
+    <td class="r"><b>Never</b> — the platform blocks indexing</td><td class="r">Impossible</td></tr>
+  <tr><td>Substack <span class="tag dead">noindex</span></td><td class="num">2</td>
+    <td class="r"><b>Never</b> — the platform blocks indexing</td><td class="r">Impossible</td></tr>
+</table>
+</div>
+<p><b>8 of the 39 can never be indexed no matter what anyone does</b> — rentry and Substack serve
+<code>noindex</code> to Google on every page. <b>10 more are nofollow</b>, so getting them indexed
+would not move a ranking. Please do not spend the team's time on those 18.</p>
+
+<div class="panel">
+<h3>The 9 Tumblr links — these are the ones to get indexed</h3>
+<div class="paste" id="p-tum">https://www.tumblr.com/wego651
+https://www.tumblr.com/wego6288/823663604611072000/what-to-check-before-ordering-a-supplement-online
+https://www.tumblr.com/wegodscw5652
+https://www.tumblr.com/wego69584
+https://www.tumblr.com/wego6668
+https://www.tumblr.com/weg06748
+https://www.tumblr.com/wego44546/823920445617291264/three-routes-a-supplement-takes-to-reach-you
+https://www.tumblr.com/wego546
+https://www.tumblr.com/wego68484</div>
+<button data-copy="p-tum">Copy the 9 Tumblr URLs</button>
+<p style="margin-top:12px">⚠ <b>Seven of these nine are blog home pages, not post links.</b> A blog home
+page shows whichever post is newest — so if that account ever posts again, our link moves off the
+address recorded in the sheet. <b>From now on the sheet should record the post's own permalink</b>
+(the long address with the number in it), not the blog address. Two entries already do it correctly.</p>
+</div>
+
+<h2>What I could and could not verify on the backlinks</h2>
+<p><b>Verified, with Google's own words:</b> for every backlink page I got a clean reading on, Google
+returned <b>"did not match any documents"</b> — meaning <b>not in the index</b>. That covered
+4 Tumblr pages, 2 Google Sites, 2 telegra.ph and 2 Medium pages.</p>
+<p><b>Not verified:</b> Google blocked roughly half the checks from this server, and — importantly —
+<b>it also blocked my positive control</b>, a page I know for certain is indexed. Until that control
+comes back clean I will not claim the whole set is unindexed, because a broken check and a genuine
+zero look identical. What is certain is the eleven readings above.</p>
+<p>The practical answer does not change either way: <b>the 12 Google Sites have no link in them, so
+their index status is irrelevant until the VA adds one</b>, and the 18 nofollow/noindex placements are
+not worth indexing at all.</p>
+
+<div class="panel ok">
+<h2>What actually gets these crawled</h2>
+<ol>
+  <li><b>An external link is the strongest signal we have.</b> Internal links have not worked —
+    <code>/uk/buy/</code> has ten of them and is still uncrawled. A link from a page Google already
+    crawls regularly is what pulls a new page in.</li>
+  <li><b>So point some of the new backlinks at the invisible pages, not only at the pages that already
+    rank.</b> Norway is the clearest case: three pages, 1,860 searches a month, a live offer, and
+    nothing visible at all.</li>
+  <li><b>Get the 12 Google Sites links added</b> — that is twelve indexable dofollow links currently
+    worth nothing, and it is already written up as a VA task.</li>
+  <li><b>Re-check on 10 August.</b> If the Indexing API push worked, the Norway and France pages will
+    have a crawl date by then. If they do not, the push did nothing and links are the only route.</li>
+</ol>
+</div>
+
+<hr>
+<p class="foot"><b>How this was measured.</b> Our pages: Search Console URL Inspection API, all 51
+inspected individually — this is Google reporting on its own index, not an estimate. Backlinks:
+each page fetched and rendered in a real browser (Google Sites builds its pages with JavaScript, so a
+plain fetch reports a false "no link"), then checked against Google with a <code>site:</code> query
+through a residential connection. Demand: Keyword Planner, June 2026, the latest full month Google
+reports — the 12-month average is not used because this brand is five months old and the average
+understates every live market. Offer status: pulled live from the network; all twelve Wego6 country
+offers are active.</p>
+
+</div>
+
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.getAttribute('data-copy'));
+    navigator.clipboard.writeText(el.textContent).then(function () {
+      var t = b.textContent; b.textContent = 'copied'; b.classList.add('copied');
+      setTimeout(function () { b.textContent = t; b.classList.remove('copied'); }, 1600);
+    });
+  });
+});
+</script>
