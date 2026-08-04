@@ -1,0 +1,256 @@
+<title>Questions people actually ask us — and the AI-visibility plan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❓</text></svg>">
+<style>
+  :root{--bg:#0a0f0e;--panel:#0e1614;--line:#1c2b28;--ink:#e8f2f0;--dim:#a9c0bb;
+    --dimmer:#7d9893;--go:#31d0aa;--warn:#ffb457;--hot:#ff7a7a;--acc:#8fb2ff;--vio:#c69cff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.62 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1040px;margin:0 auto;padding:30px 18px 100px}
+  h1{font-size:clamp(25px,5.2vw,38px);line-height:1.1;margin:0 0 10px;letter-spacing:-.028em}
+  .sub{color:var(--dim);margin:0 0 8px;font-size:16px;max-width:74ch}
+  .stamp{color:var(--dimmer);font-size:12.5px;margin:0 0 28px;line-height:1.55}
+  h2{font-size:clamp(19px,3vw,25px);letter-spacing:-.02em;margin:38px 0 12px;line-height:1.2}
+  h3{font-size:16.5px;margin:22px 0 8px;letter-spacing:-.01em}
+  p{margin:0 0 12px;color:var(--dim);max-width:80ch}
+  strong,b{color:var(--ink)}
+  code{background:#0a100f;border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;
+    word-break:break-all;overflow-wrap:anywhere;max-width:100%}
+  ul,ol{margin:0 0 12px;padding-left:22px;color:var(--dim);max-width:80ch}
+  li{margin:0 0 8px}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 18px}
+  .panel > :last-child{margin-bottom:0}
+  .bad{border-color:#4a2020;background:#150c0c}
+  .bad h2,.bad h3{margin-top:0;color:var(--hot)}
+  .good{border-color:#1f4b45;background:#0a1512}
+  .good h2,.good h3{margin-top:0;color:var(--go)}
+  .warn{border-color:#3b2f16;background:#141008}
+  .warn h2,.warn h3{margin-top:0;color:var(--warn)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:600px}
+  th{text-align:left;color:var(--dimmer);font-weight:600;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.05em;padding:0 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 12px 9px 0;border-bottom:1px solid #16211f;vertical-align:top;color:var(--dim)}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink)}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;padding-right:16px!important}
+  .g{color:var(--go)}.w{color:var(--warn)}.r{color:var(--hot)}.v{color:var(--vio)}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:0 0 18px}
+  .stat{background:#0c1211;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .stat .n{font-size:24px;font-weight:680;letter-spacing:-.02em;line-height:1.15}
+  .stat .l{font-size:12px;color:var(--dimmer);margin-top:3px;line-height:1.4}
+  .paste{background:#080d0c;border:1px solid var(--line);border-radius:9px;padding:12px 14px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;
+    white-space:pre-wrap;word-break:break-all;color:#cfe0dd;margin:0 0 10px}
+  button{font:inherit;background:#0d1413;border:1px solid var(--line);color:var(--dim);
+    border-radius:8px;padding:8px 14px;cursor:pointer;font-size:13.5px}
+  button:hover{border-color:var(--go);color:var(--go)}
+  button.copied{border-color:var(--go);color:var(--go)}
+  .foot{color:var(--dimmer);font-size:12.5px;line-height:1.65;max-width:80ch}
+  .bar{height:9px;border-radius:5px;background:#16211f;overflow:hidden;min-width:90px}
+  .bar span{display:block;height:100%;background:var(--go)}
+</style>
+
+<div class="wrap">
+
+<h1>What people actually ask us</h1>
+<p class="sub">Every question query across all five money sites, the regex that finds them, and what
+to build so answer engines quote us.</p>
+<p class="stamp">4 Aug 2026 · Search Console, last 90 days, <code>dataState=all</code>, 5 properties ·
+regex verified against Google's own RE2 engine through the API · Preferred Sources tested live</p>
+
+<div class="panel bad">
+<h2>First: your Preferred Sources link is broken</h2>
+<p>The URL you sent is <code>google.com/<b>preference</b>/source?q=…</code>. I tested it:</p>
+<div class="scroll"><table>
+  <tr><th>URL</th><th>Result</th></tr>
+  <tr><td><code>google.com/preference/source?q=buy-wego6.com</code></td><td class="r"><b>HTTP 404</b> — dead</td></tr>
+  <tr><td><code>google.com/preferences/source?q=buy-wego6.com</code></td><td class="g"><b>HTTP 200</b> — correct</td></tr>
+</table></div>
+<p>It is <b>preferences</b>, plural. Google's own documentation uses that form. Had we put your
+version on every page of every site, we would have shipped a dead button everywhere and not known
+until someone clicked it.</p>
+</div>
+
+<h2>Preferred Sources — you are right that it matters, and wrong about what it does</h2>
+<div class="panel good">
+<h3>Right: it does reach AI</h3>
+<p>Since <b>27 May 2026</b> preferred sources appear in <b>AI Overviews and AI Mode</b>, carrying a
+visible <b>"Preferred Source"</b> badge. Since 30 April 2026 it works in <b>all languages</b>, not
+just English. So the instinct — that this is an AI-visibility lever — is correct.</p>
+</div>
+<div class="panel warn">
+<h3>Wrong: it is a reader's choice, not something we add to a page</h3>
+<ul>
+  <li><b>It is not markup and not a ranking signal.</b> Nothing you put in the HTML makes us a
+    preferred source. It is a <b>link a visitor clicks</b> to say <i>"show me this site more often"</i>.
+    Until real people click it, it does exactly nothing.</li>
+  <li><b>The visitor must be signed in to Google.</b> I rendered the page — it goes straight to a
+    Google login wall. Same for a major publisher I tested as a control, so that is the feature's
+    design, not our eligibility.</li>
+  <li><b>The parameter is the DOMAIN, not the page.</b> Google's docs: <i>"Only domain-level and
+    subdomain-level sites are eligible."</i> So it is <b>one identical link</b> used site-wide —
+    not a different URL per page as you were planning.</li>
+</ul>
+<p><b>The honest verdict:</b> add it — it is free, it is forward-looking, and it costs one line.
+But be clear about the arithmetic: <b>it converts audience into preference, and we do not have an
+audience yet.</b> buy-wego6.com gets ~300 impressions and 1–4 clicks a day. A "make us your preferred
+source" button in front of four people a day earns nothing. <b>It is worth doing on
+<code>ozem-plus.store</code> and <code>osanix.shop</code> first</b> — they have 11,000–12,700
+impressions each, which is where a button can actually be clicked.</p>
+</div>
+
+<hr>
+
+<h2>Your regex works. It just finds almost nothing.</h2>
+<p>The one ChatGPT gave you anchors to the <b>start</b> of the query:</p>
+<div class="paste" id="p-anchored">(?i)^(who|what|when|where|why|how|which|can|could|should|would|is|are|do|does|did|will|may|might|has|have)\b.*</div>
+<p>That is correct English, and wrong for <b>our</b> sites, because our queries are <b>brand-first</b>.
+Nobody types <i>"does wego6 work"</i> as often as they type <i>"wego6 does it work"</i>. Anchoring to
+the start throws away every one of those. It is also English-only, while our pages run in nine
+languages — it cannot see <i>erfahrungen</i>, <i>betrouwbaar</i>, <i>avis</i>, <i>fake oder echt</i>.</p>
+
+<h3>Measured on the real data — the difference is not small</h3>
+<div class="scroll">
+<table>
+  <tr><th>Site</th><th class="num">Your regex<br>queries</th><th class="num">impressions</th>
+      <th class="num">Mine<br>queries</th><th class="num">impressions</th><th>Difference</th></tr>
+  <tr><td><code>ozem-plus.store</code></td><td class="num">8</td><td class="num r">85</td>
+      <td class="num">81</td><td class="num g"><b>3,288</b></td><td class="g"><b>38× more found</b></td></tr>
+  <tr><td><code>osanix.shop</code></td><td class="num">16</td><td class="num">1,204</td>
+      <td class="num">84</td><td class="num g"><b>3,405</b></td><td class="g">2.8×</td></tr>
+  <tr><td><code>buy-wego6.com</code></td><td class="num">12</td><td class="num">48</td>
+      <td class="num">72</td><td class="num g"><b>322</b></td><td class="g">6.7×</td></tr>
+  <tr><td><code>tryretafit.com</code></td><td class="num">1</td><td class="num">32</td>
+      <td class="num">12</td><td class="num g"><b>309</b></td><td class="g">9.7×</td></tr>
+</table>
+</div>
+<p>On Ozem+ — our best-earning site — your regex sees <b>0.7%</b> of the question demand. Mine sees
+<b>28.8%</b>.</p>
+
+<div class="panel good">
+<h3>Paste this into Search Console → Queries → Custom (regex) → Matches regex</h3>
+<div class="paste" id="p-mine">(?i)\b(who|what|when|where|why|how|which|can|could|should|would|is|are|do|does|did|will|may|might|has|have|was|were|am|wie|wo|wer|warum|wieso|welche|welcher|welches|wann|ist|sind|kann|darf|hilft|wirkt|hoe|wat|waar|waarom|welke|wanneer|zijn|mag|helpt|werkt|comment|quoi|ou|pourquoi|quel|quelle|quand|est|sont|peut|fait|come|cosa|dove|perche|quale|quando|serve|funziona|hur|vad|var|hvor|hvad|hvordan|miten|mika|mitä|mikä|virker|fungerar|hjalper|side effects|does it work|worth it|safe|legit|scam|fake|review|reviews|vs|versus|compared|instead of|alternative|dosage|dose|how much|how many|nebenwirkungen|erfahrungen|serioes|seriös|test|bijwerkingen|ervaringen|betrouwbaar|effets secondaires|avis|arnaque|effetti collaterali|recensioni|bivirkninger|biverkningar)\b</div>
+<button data-copy="p-mine">Copy the regex</button>
+<p style="margin-top:12px"><b>Verified, not assumed.</b> I ran it through Google's own RE2 engine via
+the Search Console API and compared against a local run: <b>81 vs 81, 84 vs 84, 72 vs 72</b> — exact
+agreement on all three properties. It is RE2-clean, so it will not error in the UI. 115 alternatives,
+764 characters.</p>
+</div>
+
+<hr>
+
+<h2>What the questions actually say</h2>
+<p>Across all five sites, 90 days. This is the part that changes what we build.</p>
+<div class="scroll">
+<table>
+  <tr><th>What they are asking</th><th class="num">Impressions</th><th class="num">Clicks</th>
+      <th class="num">Avg pos</th><th style="width:150px">Share</th></tr>
+  <tr><td><b>Reviews &amp; experiences</b><br><span class="foot">review · erfahrungen · avis · recensioni</span></td>
+      <td class="num"><b>3,218</b></td><td class="num">96</td><td class="num">8.75</td>
+      <td><div class="bar"><span style="width:100%"></span></div></td></tr>
+  <tr><td><b class="w">Is it a scam / is it real</b><br><span class="foot">fake · legit · seriös · betrouwbaar · bluff</span></td>
+      <td class="num"><b>2,841</b></td><td class="num g"><b>115</b></td><td class="num g"><b>6.46</b></td>
+      <td><div class="bar"><span style="width:88%"></span></div></td></tr>
+  <tr><td><b>Where to buy</b><br><span class="foot">apotheke · waar te koop · boots · dm</span></td>
+      <td class="num"><b>2,542</b></td><td class="num g"><b>123</b></td><td class="num">7.10</td>
+      <td><div class="bar"><span style="width:79%"></span></div></td></tr>
+  <tr><td><b>Does it work</b><br><span class="foot">wirkt · werkt · funziona · fungerar</span></td>
+      <td class="num">677</td><td class="num">51</td><td class="num g"><b>5.08</b></td>
+      <td><div class="bar"><span style="width:21%"></span></div></td></tr>
+  <tr><td>What is it / ingredients</td><td class="num">405</td><td class="num">19</td><td class="num">7.11</td>
+      <td><div class="bar"><span style="width:13%"></span></div></td></tr>
+  <tr><td>Side effects / safety</td><td class="num">198</td><td class="num">3</td><td class="num">6.26</td>
+      <td><div class="bar"><span style="width:6%"></span></div></td></tr>
+  <tr><td>Price / how much</td><td class="num">89</td><td class="num r">0</td><td class="num">7.63</td>
+      <td><div class="bar"><span style="width:3%"></span></div></td></tr>
+</table>
+</div>
+
+<div class="panel warn">
+<h3>⭐ The finding: our category's real question is "am I being scammed?"</h3>
+<p><b>2,841 impressions asking whether the product is fake</b> — and unlike every other cluster, we
+already rank <b>6.46</b> on it and it converts to clicks better than anything else on the list.</p>
+<div class="scroll"><table>
+  <tr><th>Query</th><th>Site</th><th class="num">Impr</th><th class="num">Pos</th></tr>
+  <tr><td><code>oz+ fake</code></td><td>ozem-plus</td><td class="num"><b>709</b></td><td class="num g">5.0</td></tr>
+  <tr><td><code>is osanix legit</code></td><td>osanix</td><td class="num"><b>387</b></td><td class="num g">4.9</td></tr>
+  <tr><td><code>ozem plus fake oder echt</code></td><td>ozem-plus</td><td class="num">348</td><td class="num">7.6</td></tr>
+  <tr><td><code>ozem fake</code></td><td>ozem-plus</td><td class="num">328</td><td class="num">6.9</td></tr>
+  <tr><td><code>osanix betrouwbaar</code></td><td>osanix</td><td class="num">210</td><td class="num">6.9</td></tr>
+  <tr><td><code>ozalyn fake oder echt</code></td><td>osanix</td><td class="num">174</td><td class="num">6.9</td></tr>
+  <tr><td><code>is osanix safe</code></td><td>osanix</td><td class="num">130</td><td class="num g">5.7</td></tr>
+  <tr><td><code>jetterix scam australia</code></td><td>tryjetterix</td><td class="num">71</td><td class="num">9.3</td></tr>
+</table></div>
+<p><b>Why this is the AI opening specifically.</b> Our own AI-visibility scan found engines answering
+German supplement questions by citing <b>verbraucherzentrale.de on 22 of 30 questions</b> — the
+consumer-protection body — and <b>no independent review site anywhere</b>. That is not because
+affiliates are excluded. It is because <b>nobody credible answers the trust question</b>, so the
+engine falls back to the regulator.</p>
+<p>An answer engine asked <i>"is Ozem+ a scam"</i> needs a source that gives a straight, checkable
+answer. Right now its only option is a warning page. <b>That slot is open, it is the biggest question
+cluster we have, and it is the one where we already rank best.</b></p>
+</div>
+
+<h2>What to build, in order</h2>
+<div class="panel">
+<ol>
+  <li><b>Rewrite the trust pages first, not new blogs.</b> Every site already has a legit/seriös/
+    betrouwbaar page. They are the pages that already rank 5–7 on 2,841 impressions. Rewriting one
+    beats writing ten new ones — and it is a change to a page Google already trusts, not a new URL
+    begging to be crawled on a domain that is crawl-limited.</li>
+  <li><b>Answer the question in the first two sentences, in the query's own words.</b> An engine
+    quotes a passage, not a page. If the answer to <i>"is X legit"</i> is three scrolls down after a
+    product pitch, there is nothing to lift.</li>
+  <li><b>Be checkable.</b> What is verifiable: who the seller is, what the pack states, what the
+    guarantee actually says procedurally, what the regulator has published. Those are facts an engine
+    can stand behind. <b>Including the unflattering ones is what makes the page quotable</b> — a page
+    that says only good things is not a trust answer, it is an ad, and engines already have the
+    regulator for the other side.</li>
+  <li><b>Then the "does it work" cluster</b> — smallest of the big four but our best position
+    (<b>5.08</b>) and it converts.</li>
+  <li><b>Skip price.</b> 89 impressions and <b>zero clicks</b> across all five sites in 90 days.</li>
+</ol>
+</div>
+
+<div class="panel bad">
+<h3>Two hard limits on this work</h3>
+<p><b>1. No new pages on buy-wego6.com yet.</b> That domain is crawl-budget limited — Google is
+fetching ~1 page a day and <b>13 existing pages have never been crawled at all</b>. Adding blog posts
+there now puts new URLs at the back of a queue that is not moving. Rewrite what is already indexed.
+The other sites do not have this constraint.</p>
+<p><b>2. Nothing here changes the compliance line.</b> A trust page is exactly where the temptation
+to invent a rating, a testimonial or a certification lives. Only what the pack states, only apple
+cider vinegar and zinc, no competitor's price, no invented star, no TV claim. <b>An answer engine
+quoting a fabricated fact is worse than not being quoted.</b></p>
+</div>
+
+<hr>
+<p class="foot"><b>How this was measured.</b> Search Console API, 5 properties
+(<code>buy-wego6.com</code>, <code>ozem-plus.store</code>, <code>osanix.shop</code>,
+<code>tryretafit.com</code>, <code>tryjetterix.com</code>), last 90 days, <code>dataState=all</code>
+— "final" silently drops recent days and on a young property that can be the whole dataset. Cluster
+totals overlap where a query asks two things at once ("osanix reviews legit"), so they do not sum to
+the portfolio total. Query-level impressions never sum to site totals either: Google withholds
+low-volume queries. Regex validated by running it through Search Console's own RE2 filter via the API
+and diffing against a local Python run — exact agreement on all three properties tested. Preferred
+Sources URLs tested live with curl and rendered in a real browser. Tooling:
+<code>wego6-site/tools/question_queries.py</code>.</p>
+
+</div>
+
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.getAttribute('data-copy'));
+    navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+      var t = b.textContent; b.textContent = 'copied'; b.classList.add('copied');
+      setTimeout(function () { b.textContent = t; b.classList.remove('copied'); }, 1600);
+    });
+  });
+});
+</script>
